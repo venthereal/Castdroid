@@ -134,7 +134,6 @@ impl AppUi {
         about_brand.append(&brand_icon);
         let brand_text = widgets::vbox(1);
         let brand_title = widgets::hbox(6);
-        brand_title.append(&widgets::label_with_class("Castdroid", "brand-title"));
         brand_title.append(&widgets::label_with_class(
             "v0.1.0",
             "tool-version-badge scrcpy-badge",
@@ -155,10 +154,7 @@ impl AppUi {
         let scrcpy_info = widgets::vbox(1);
         scrcpy_info.set_hexpand(true);
         let scrcpy_title = widgets::hbox(6);
-        scrcpy_title.append(&widgets::label_with_class(
-            "scrcpy Engine",
-            "device-status-title",
-        ));
+        scrcpy_title.append(&widgets::label_with_class("SCRCPY", "device-status-title"));
         let scrcpy_badge = widgets::label_with_class("Checking", "tool-version-badge scrcpy-badge");
         scrcpy_title.append(&scrcpy_badge);
         scrcpy_info.append(&scrcpy_title);
@@ -187,10 +183,7 @@ impl AppUi {
         let adb_info = widgets::vbox(1);
         adb_info.set_hexpand(true);
         let adb_title = widgets::hbox(6);
-        adb_title.append(&widgets::label_with_class(
-            "ADB Platform-Tools",
-            "device-status-title",
-        ));
+        adb_title.append(&widgets::label_with_class("ADB", "device-status-title"));
         let adb_badge = widgets::label_with_class("Checking", "tool-version-badge adb-badge");
         adb_title.append(&adb_badge);
         adb_info.append(&adb_title);
@@ -3008,9 +3001,9 @@ fn handle_tools(ui: &Rc<AppUi>, adb_version: Option<String>, scrcpy_version: Opt
         "Tools need attention"
     });
     ui.scrcpy_badge
-        .set_text(scrcpy_version.as_deref().unwrap_or("Not installed"));
+        .set_text(&format_version_badge(scrcpy_version.as_deref()));
     ui.adb_badge
-        .set_text(adb_version.as_deref().unwrap_or("Not installed"));
+        .set_text(&format_version_badge(adb_version.as_deref()));
     // Keep the About/manager status tied to the actual probe result rather
     // than the download button state.
 
@@ -3046,6 +3039,18 @@ fn handle_tools(ui: &Rc<AppUi>, adb_version: Option<String>, scrcpy_version: Opt
         ui.log(LogLevel::Error, &format!("[castdroid] {message}"));
         show_warning(ui, &message);
     }
+}
+
+fn format_version_badge(version: Option<&str>) -> String {
+    let Some(version) = version else {
+        return "Not installed".to_owned();
+    };
+    let token = version
+        .split_whitespace()
+        .find(|part| part.chars().next().is_some_and(|ch| ch.is_ascii_digit()))
+        .unwrap_or(version)
+        .trim_start_matches('v');
+    format!("ver. {token}")
 }
 
 fn handle_wifi_done(ui: &Rc<AppUi>, mode: WifiMode, success: bool, output: &str) {

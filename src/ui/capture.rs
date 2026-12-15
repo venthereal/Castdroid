@@ -590,13 +590,16 @@ fn build_screen_panel(state: &AppState) -> ScreenPanel {
     let root = widgets::hbox(8);
     root.set_valign(gtk::Align::Start);
     root.set_vexpand(false);
+    root.set_homogeneous(false);
 
     let icon = widgets::image("video-display-symbolic", 18);
     icon.add_css_class("accent-fg");
+    icon.set_valign(gtk::Align::Center);
     root.append(&icon);
 
     let text = widgets::vbox(0);
     text.set_hexpand(true);
+    text.set_valign(gtk::Align::Center);
     text.append(&widgets::label_with_class(
         "Mirror the device display",
         "device-status-title",
