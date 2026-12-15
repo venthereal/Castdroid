@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Castdroid
+GenericName=Android Screen Controller
+Comment=Control scrcpy and adb devices
+Exec=castdroid
+Icon=iconnew
+Terminal=false
+Type=Application
+Categories=Utility;Development;
+Keywords=scrcpy;adb;android;cast;mirror;screen;
+StartupNotify=true
+StartupWMClass=castdroid

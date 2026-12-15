@@ -1,0 +1,31 @@
+[package]
+name = "castdroid"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Castdroid — a modern GTK4/Libadwaita GUI for scrcpy and adb"
+license = "MIT"
+authors = ["Castdroid Contributors"]
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.10", features = ["v4_14"] }
+libadwaita = { version = "0.8", features = ["v1_5"] }
+gdk4-x11 = { version = "0.10", features = ["xlib"] }
+x11 = "2.21"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+async-channel = "2.3"
+libc = "0.2"
+anyhow = "1.0"
+flate2 = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tar = "0.4"
+zip = "0.6.6"
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 1
+panic = "abort"

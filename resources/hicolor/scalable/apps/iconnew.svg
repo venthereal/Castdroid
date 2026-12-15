@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Primary Blue-Cyan Ribbon Gradient (VS Code / Google Vibe) -->
+    <linearGradient id="ribbon-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <!-- Bottom Deep Indigo-Blue Ribbon Gradient -->
+    <linearGradient id="ribbon-bottom" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+
+    <!-- Left Spine Highlight Gradient -->
+    <linearGradient id="ribbon-spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <!-- Core Rust/Amber-Emerald Cast Node Gradient (Blender / Rust Accent) -->
+    <linearGradient id="core-node" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="55%" stop-color="#e45b35"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+
+    <!-- Subtle Soft Drop Shadow for Depth -->
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+
+    <!-- Fold Shadow Between Overlapping Ribbons -->
+    <linearGradient id="fold-shadow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Freeform Modern Ribbon Logo (No Square Box Background) -->
+  <g filter="url(#soft-shadow)">
+    
+    <!-- Layer 1: Bottom Right Cast Wing -->
+    <path d="M 30 82 L 74 112 C 79 115 86 114 90 110 L 104 95 C 108 91 107 84 102 81 L 52 54 Z" fill="url(#ribbon-bottom)"/>
+
+    <!-- Fold Shadow on Bottom Wing -->
+    <path d="M 30 82 L 62 63 L 72 78 L 44 92 Z" fill="url(#fold-shadow)"/>
+
+    <!-- Layer 2: Top Right Cast Wing -->
+    <path d="M 30 46 L 74 16 C 79 13 86 14 90 18 L 104 33 C 108 37 107 44 102 47 L 52 74 Z" fill="url(#ribbon-top)"/>
+
+    <!-- Layer 3: Left Vertical Spine Completing the Modern "C" Ribbon -->
+    <path d="M 46 24 L 24 39 C 19 42 16 48 16 54 L 16 74 C 16 80 19 86 24 89 L 46 104 C 41 96 40 86 40 74 L 40 54 C 40 42 41 32 46 24 Z" fill="url(#ribbon-spine)"/>
+
+    <!-- Subtle Inner Edge Highlight on Left Spine -->
+    <path d="M 24 41 L 42 29 C 39 37 38 45 38 54 L 38 74 C 38 83 39 91 42 99 L 24 87 C 20 84 18 79 18 74 L 18 54 C 18 49 20 44 24 41 Z" fill="#ffffff" fill-opacity="0.14"/>
+
+    <!-- Layer 4: Floating Geometric Cast Core / Device Beam (Right Center) -->
+    <rect x="82" y="50" width="28" height="28" rx="8" transform="rotate(45 96 64)" fill="url(#core-node)"/>
+    
+    <!-- Glossy Inner Dot Inside Core -->
+    <circle cx="96" cy="64" r="4.5" fill="#ffffff" fill-opacity="0.92"/>
+  </g>
+</svg>

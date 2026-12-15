@@ -1,0 +1,859 @@
+/* Castdroid — compact Libadwaita styling.
+ * Colours are named so the runtime accent provider can swap Blue/Rust. */
+
+@define-color castdroid_blue #3584e4;
+@define-color castdroid_blue_hover #1c71d8;
+@define-color castdroid_rust #e45b35;
+@define-color castdroid_rust_hover #c94a27;
+@define-color castdroid_accent #3584e4;
+@define-color castdroid_accent_hover #1c71d8;
+@define-color castdroid_accent_start #3584e4;
+@define-color castdroid_accent_end #3584e4;
+@define-color castdroid_accent_soft alpha(#3584e4, 0.16);
+@define-color castdroid_accent_fg #ffffff;
+@define-color castdroid_log_bg #141416;
+@define-color castdroid_log_header #1c1c1f;
+
+.brand-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.device-pill {
+  padding: 2px 4px;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.06);
+  border: 1px solid @borders;
+  min-height: 28px;
+}
+
+.device-pill button {
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px 6px;
+  min-height: 24px;
+}
+
+.device-pill button:hover {
+  background-color: alpha(@window_fg_color, 0.08);
+}
+
+.device-name {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.device-serial {
+  font-family: monospace;
+  font-size: 9.5px;
+  color: alpha(@window_fg_color, 0.55);
+}
+
+.battery-label {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: @success_bg_color;
+}
+
+.tool-pill {
+  padding: 1px;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.05);
+  border: 1px solid @borders;
+}
+
+.icon-button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.icon-button:hover {
+  background-color: alpha(@window_fg_color, 0.1);
+}
+
+button.gamepad-detected {
+  color: @success_bg_color;
+}
+
+.gamepad-list {
+  padding: 0;
+  border-radius: 7px;
+  background-color: transparent;
+}
+
+.gamepad-list row {
+  padding: 0;
+  margin: 1px 0;
+  border-radius: 7px;
+  background-color: transparent;
+}
+
+.gamepad-list row:selected {
+  background-color: @castdroid_accent_soft;
+  color: @castdroid_accent;
+}
+
+.gamepad-mapping-button {
+  min-height: 32px;
+  min-width: 92px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background-color: alpha(@window_fg_color, 0.08);
+  border: 1px solid alpha(@window_fg_color, 0.08);
+  color: alpha(@window_fg_color, 0.68);
+  box-shadow: none;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.gamepad-soon-badge {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: alpha(@warning_bg_color, 0.16);
+  color: @warning_bg_color;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.gamepad-status-badge {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background-color: alpha(@success_bg_color, 0.14);
+  color: @success_bg_color;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.gamepad-index {
+  color: alpha(@window_fg_color, 0.48);
+  font-family: monospace;
+  font-size: 9px;
+}
+
+menubutton.icon-button > button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+menubutton.icon-button > button:hover {
+  background-color: alpha(@window_fg_color, 0.1);
+}
+
+.icon-button.danger:hover {
+  background-color: alpha(@destructive_bg_color, 0.18);
+  color: @destructive_bg_color;
+}
+
+/* Compact accent palette trigger. */
+menubutton.accent-button > button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+menubutton.accent-button > button:hover {
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+.accent-dot {
+  min-width: 12px;
+  min-height: 12px;
+  border-radius: 9999px;
+  background-image: linear-gradient(
+    135deg,
+    @castdroid_accent_start,
+    @castdroid_accent_end
+  );
+  border: 2px solid alpha(#ffffff, 0.75);
+  box-shadow: 0 1px 2px alpha(#000000, 0.35);
+}
+
+button.accent-choice {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+button.accent-choice:hover,
+button.accent-choice:checked {
+  background-color: alpha(@window_fg_color, 0.08);
+}
+
+.accent-choice-swatch {
+  min-width: 20px;
+  min-height: 20px;
+  border: 1px solid alpha(#ffffff, 0.35);
+  border-radius: 999px;
+}
+
+.accent-choice-swatch.blue {
+  background-color: #3584e4;
+}
+
+.accent-choice-swatch.rust {
+  background-color: #e45b35;
+}
+
+.accent-choice-swatch.blue-rust {
+  background-image: linear-gradient(135deg, #3584e4, #e45b35);
+}
+
+.accent-choice-swatch.ocean {
+  background-image: linear-gradient(135deg, #06b6d4, #2563eb);
+}
+
+.accent-choice-swatch.aurora {
+  background-image: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+
+.accent-choice-swatch.emerald {
+  background-image: linear-gradient(135deg, #10b981, #14b8a6);
+}
+
+.card {
+  background-color: @card_bg_color;
+  border: 1px solid @borders;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.segmented {
+  background-color: alpha(@window_fg_color, 0.07);
+  border: 1px solid @borders;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+button.source-btn {
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: alpha(@window_fg_color, 0.75);
+  font-weight: 600;
+}
+
+button.source-btn:hover {
+  background-color: alpha(@window_fg_color, 0.07);
+}
+
+button.source-btn:checked {
+  background-image: linear-gradient(
+    135deg,
+    @castdroid_accent_start,
+    @castdroid_accent_end
+  );
+  background-color: @castdroid_accent;
+  color: @castdroid_accent_fg;
+  box-shadow: 0 1px 3px alpha(#000000, 0.25);
+}
+
+button.option-pill {
+  border-radius: 10px;
+  padding: 6px 8px;
+  background-color: alpha(@window_fg_color, 0.06);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 600;
+  min-height: 28px;
+}
+
+button.option-pill:hover {
+  border-color: alpha(@castdroid_accent, 0.55);
+}
+
+button.option-pill:checked {
+  background-image: linear-gradient(
+    135deg,
+    @castdroid_accent_start,
+    @castdroid_accent_end
+  );
+  background-color: @castdroid_accent;
+  color: @castdroid_accent_fg;
+  border-color: @castdroid_accent;
+}
+
+button.behavior-pill {
+  border-radius: 10px;
+  padding: 7px 9px;
+  background-color: alpha(@window_fg_color, 0.06);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 600;
+  min-height: 30px;
+}
+
+button.behavior-pill:hover {
+  border-color: alpha(@castdroid_accent, 0.5);
+}
+
+button.behavior-pill.active,
+button.behavior-pill:checked {
+  background-image: linear-gradient(
+    135deg,
+    @castdroid_accent_start,
+    @castdroid_accent_end
+  );
+  background-color: @castdroid_accent;
+  color: @castdroid_accent_fg;
+  border-color: @castdroid_accent;
+}
+
+.badge {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: alpha(#000000, 0.2);
+}
+
+.param-pill {
+  background-color: alpha(@window_fg_color, 0.06);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 1px 6px;
+  min-height: 30px;
+}
+
+.param-pill dropdown,
+.param-pill dropdown button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 1px 3px;
+  font-weight: 600;
+  font-size: 11.5px;
+  min-height: 24px;
+}
+
+.param-pill dropdown button:hover {
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+.slider-box {
+  background-color: alpha(@window_fg_color, 0.05);
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+
+.value-label {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: @castdroid_accent;
+}
+
+.dim-label {
+  color: alpha(@window_fg_color, 0.55);
+}
+
+.mono {
+  font-family: monospace;
+}
+
+.mono-small {
+  font-family: monospace;
+  font-size: 9.5px;
+}
+
+.shortcuts-card {
+  padding: 7px 9px;
+}
+
+.alt-label {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: alpha(@window_fg_color, 0.5);
+  padding: 0 4px;
+}
+
+.footer {
+  background-color: @headerbar_bg_color;
+  border-top: 1px solid @borders;
+  padding: 6px 10px;
+}
+
+.cli-pill {
+  background-color: @card_bg_color;
+  border: 1px solid @borders;
+  border-radius: 999px;
+  padding: 2px 10px;
+  min-height: 30px;
+}
+
+.cli-prompt {
+  font-family: monospace;
+  font-weight: 700;
+  color: @castdroid_rust;
+}
+
+.cli-label {
+  font-family: monospace;
+  font-size: 10.5px;
+  color: alpha(@window_fg_color, 0.9);
+}
+
+button.cast-button {
+  border-radius: 999px;
+  padding: 4px 16px;
+  min-height: 30px;
+  font-weight: 700;
+  background-image: linear-gradient(
+    135deg,
+    @castdroid_accent_start,
+    @castdroid_accent_end
+  );
+  background-color: @castdroid_accent;
+  color: @castdroid_accent_fg;
+  border: none;
+  box-shadow: 0 1px 3px alpha(#000000, 0.3);
+}
+
+button.cast-button:hover {
+  background-color: @castdroid_accent_hover;
+}
+
+button.cast-button.running {
+  background-image: none;
+  background-color: @destructive_bg_color;
+  color: @destructive_fg_color;
+}
+
+button.cast-button.running:hover {
+  background-color: shade(@destructive_bg_color, 0.85);
+}
+
+.log-drawer {
+  background-color: @castdroid_log_bg;
+  border-top: 1px solid alpha(#ffffff, 0.14);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -8px 22px alpha(#000000, 0.35);
+}
+
+.log-header {
+  background-color: @castdroid_log_header;
+  padding: 2px 10px;
+  border-bottom: 1px solid alpha(#ffffff, 0.08);
+}
+
+.log-title {
+  font-family: monospace;
+  font-size: 9.5px;
+  color: alpha(#ffffff, 0.55);
+}
+
+.log-auto-close {
+  font-family: monospace;
+  font-size: 9px;
+  color: @warning_bg_color;
+}
+
+textview.log-view {
+  background-color: transparent;
+  color: #d6d6da;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 6px;
+}
+
+textview.log-view text {
+  background-color: transparent;
+}
+
+.log-dot {
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 999px;
+  background-color: @success_bg_color;
+  border: 1px solid @window_bg_color;
+}
+
+.engine-status {
+  padding: 0 8px;
+  min-height: 28px;
+  border: 1px solid @borders;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.04);
+}
+
+.engine-status-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+}
+
+.engine-status-dot.checking {
+  background-color: alpha(@window_fg_color, 0.4);
+}
+
+.engine-status-dot.ready,
+.engine-status-dot.running {
+  background-color: @success_bg_color;
+}
+
+.engine-status-dot.missing {
+  background-color: @destructive_bg_color;
+}
+
+.engine-status.missing .engine-status-label {
+  color: @destructive_bg_color;
+}
+
+.engine-status-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.drop-overlay {
+  background-color: alpha(@castdroid_accent, 0.16);
+  border: 2px dashed @castdroid_accent;
+  border-radius: 14px;
+}
+
+.drop-label {
+  background-color: alpha(#111113, 0.9);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: alpha(@window_fg_color, 0.55);
+}
+
+.device-row {
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+.device-row:hover {
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+.device-row.selected {
+  background-color: @castdroid_accent_soft;
+  color: @castdroid_accent;
+}
+
+.device-list {
+  padding: 3px;
+  border-radius: 10px;
+  background-color: alpha(@window_fg_color, 0.035);
+}
+
+.device-filter-button {
+  min-height: 25px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.device-filter-button:checked {
+  background-color: @castdroid_accent_soft;
+  color: @castdroid_accent;
+}
+
+.device-row:disabled {
+  opacity: 0.55;
+}
+
+.status-error {
+  color: @destructive_bg_color;
+}
+
+.status-warning {
+  color: @warning_bg_color;
+}
+
+.status-success {
+  color: @success_bg_color;
+}
+
+.accent-fg {
+  color: @castdroid_accent;
+}
+
+.separator-line {
+  background-color: alpha(@window_fg_color, 0.08);
+  min-height: 1px;
+}
+
+
+button.shortcut-btn {
+  border-radius: 8px;
+  background-color: alpha(@window_fg_color, 0.06);
+  border: 1px solid transparent;
+  box-shadow: none;
+  padding: 2px 3px;
+  min-height: 26px;
+  min-width: 0;
+}
+
+.shortcut-key {
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: alpha(@window_fg_color, 0.8);
+}
+
+button.shortcut-btn:hover .shortcut-key {
+  color: @castdroid_accent_fg;
+}
+
+button.shortcut-btn:hover {
+  background-color: @castdroid_accent;
+  color: @castdroid_accent_fg;
+}
+
+.record-row {
+  background-color: alpha(@window_fg_color, 0.05);
+  border: 1px solid @borders;
+  border-radius: 10px;
+  padding: 2px 8px;
+  min-height: 30px;
+}
+
+.record-entry {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: monospace;
+  font-size: 10.5px;
+  padding: 2px 0;
+}
+
+/* Device status block that fills the engine card's spare height. */
+.device-status {
+  background-color: alpha(@window_fg_color, 0.05);
+  border: 1px solid alpha(@window_fg_color, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.device-status-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.device-state-badge {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+.device-state-badge.ok {
+  color: @success_bg_color;
+  background-color: alpha(@success_bg_color, 0.16);
+}
+
+.device-state-badge.warn {
+  color: @warning_bg_color;
+  background-color: alpha(@warning_bg_color, 0.18);
+}
+
+.device-resource trough {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+.device-resource block.filled {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: @castdroid_accent;
+}
+
+.device-hardware-row {
+  margin-top: 1px;
+}
+
+.device-hardware-chip {
+  padding: 3px 8px;
+  border: 1px solid alpha(@window_fg_color, 0.1);
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+.device-hardware-chip:hover {
+  background-color: alpha(@window_fg_color, 0.12);
+}
+
+.device-hardware-chip:active {
+  background-color: @castdroid_accent_soft;
+  border-color: alpha(@castdroid_accent, 0.45);
+}
+
+.device-hardware-label {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.hardware-detail {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background-color: alpha(@window_fg_color, 0.04);
+  color: alpha(@window_fg_color, 0.62);
+  font-family: monospace;
+  font-size: 9px;
+}
+
+.temperature-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+}
+
+.temperature-dot.normal {
+  background-color: @success_bg_color;
+}
+
+.temperature-dot.warm {
+  background-color: @warning_bg_color;
+}
+
+.temperature-dot.hot {
+  background-color: @destructive_bg_color;
+}
+
+.temperature-chip.normal {
+  color: @success_bg_color;
+  background-color: alpha(@success_bg_color, 0.1);
+}
+
+.temperature-chip.warm {
+  color: @warning_bg_color;
+  background-color: alpha(@warning_bg_color, 0.12);
+}
+
+.temperature-chip.hot {
+  color: @destructive_bg_color;
+  background-color: alpha(@destructive_bg_color, 0.12);
+}
+
+.device-status-row {
+  padding: 3px 6px;
+  border-radius: 8px;
+  background-color: alpha(@window_fg_color, 0.04);
+}
+
+.device-status-row.selected {
+  background-color: @castdroid_accent_soft;
+}
+
+.device-status-row-name {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.warning-banner {
+  background-color: alpha(@warning_bg_color, 0.16);
+  border: 1px solid alpha(@warning_bg_color, 0.45);
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: @window_fg_color;
+}
+
+.tool-manager-row {
+  padding: 10px 12px;
+  background-color: alpha(@window_fg_color, 0.035);
+  border-radius: 8px;
+}
+
+.tool-manager-row + .tool-manager-row {
+  margin-top: 4px;
+}
+
+.tool-version-badge {
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.scrcpy-badge {
+  color: @accent_color;
+  background-color: alpha(@accent_color, 0.14);
+}
+
+.adb-badge {
+  color: @success_bg_color;
+  background-color: alpha(@success_bg_color, 0.14);
+}
+
+.tool-action-update {
+  color: @accent_color;
+}
+
+.tool-notice {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background-color: alpha(@warning_bg_color, 0.08);
+  border: 1px solid alpha(@warning_bg_color, 0.2);
+  color: @warning_bg_color;
+}
+
+.tool-notice-label {
+  font-size: 10px;
+  color: alpha(@window_fg_color, 0.72);
+}
+
+.tool-manager-status {
+  font-family: monospace;
+  font-size: 10px;
+  color: @accent_color;
+}
+
+.tool-dialog-close {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  color: alpha(@window_fg_color, 0.7);
+}
+
+.tool-dialog-close:hover {
+  background-color: alpha(@window_fg_color, 0.12);
+  color: @window_fg_color;
+}
+
+.about-dialog-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: alpha(@window_fg_color, 0.62);
+}
