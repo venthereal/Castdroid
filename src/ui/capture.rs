@@ -15,6 +15,8 @@ pub struct CaptureUi {
     pub mode_boxes: Vec<(CaptureSource, gtk::Box)>,
     pub shortcuts_card: gtk::Box,
     pub screen_quality: gtk::DropDown,
+    pub hid_keyboard: gtk::ToggleButton,
+    pub hid_mouse: gtk::ToggleButton,
 
     // Camera
     pub camera_dropdown: gtk::DropDown,
@@ -155,6 +157,8 @@ impl CaptureUi {
             mode_boxes,
             shortcuts_card,
             screen_quality: screen_panel.quality,
+            hid_keyboard: shared.hid_keyboard,
+            hid_mouse: shared.hid_mouse,
             camera_dropdown: camera_panel.dropdown,
             camera_refresh: camera_panel.refresh,
             camera_aspect: camera_panel.aspect,
@@ -597,10 +601,6 @@ fn build_screen_panel(state: &AppState) -> ScreenPanel {
         "Mirror the device display",
         "device-status-title",
     ));
-    text.append(&widgets::label_with_class(
-        "HID keyboard / mouse are configured in the session panel →",
-        "mono-small dim-label",
-    ));
     root.append(&text);
 
     let quality = quality_profile_dropdown(state.quality_profile);
@@ -818,10 +818,23 @@ struct SharedParams {
     unlock: gtk::ToggleButton,
     bitrate: gtk::Scale,
     bitrate_label: gtk::Label,
+    hid_keyboard: gtk::ToggleButton,
+    hid_mouse: gtk::ToggleButton,
 }
 
 fn build_shared_params(state: &AppState) -> SharedParams {
     let root = widgets::vbox(8);
+    let actions = widgets::hbox(6);
+    let (hid_keyboard, _, _) = widgets::icon_toggle("input-keyboard-symbolic", "HID Keyboard");
+    hid_keyboard.add_css_class("option-pill");
+    hid_keyboard.set_active(state.hid_keyboard);
+    hid_keyboard.set_tooltip_text(Some("Send keyboard input using HID"));
+    actions.append(&hid_keyboard);
+    let (hid_mouse, _, _) = widgets::icon_toggle("input-mouse-symbolic", "HID Mouse");
+    hid_mouse.add_css_class("option-pill");
+    hid_mouse.set_active(state.hid_mouse);
+    hid_mouse.set_tooltip_text(Some("Send mouse input using HID"));
+    actions.append(&hid_mouse);
 
     let grid = gtk::Grid::new();
     grid.set_column_spacing(6);
@@ -887,8 +900,6 @@ fn build_shared_params(state: &AppState) -> SharedParams {
         1,
     );
 
-    let actions = widgets::hbox(6);
-
     let (vsync, _, _) = widgets::icon_toggle("view-refresh-symbolic", "VSync");
     vsync.add_css_class("option-pill");
     vsync.set_active(state.vsync);
@@ -928,6 +939,8 @@ fn build_shared_params(state: &AppState) -> SharedParams {
         unlock,
         bitrate,
         bitrate_label,
+        hid_keyboard,
+        hid_mouse,
     }
 }
 

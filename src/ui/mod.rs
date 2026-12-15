@@ -1499,7 +1499,7 @@ fn wire_behavior(ui: &Rc<AppUi>) {
     // HID keyboard / mouse (same panel as the other session flags).
     {
         let ui = ui.clone();
-        ui.behavior
+        ui.capture
             .hid_keyboard
             .clone()
             .connect_toggled(move |button| {
@@ -1508,22 +1508,35 @@ fn wire_behavior(ui: &Rc<AppUi>) {
                 }
                 ui.state.borrow_mut().set_hid_keyboard(button.is_active());
                 sync_control_flags(&ui);
+                ui.log(
+                    LogLevel::Info,
+                    if button.is_active() {
+                        "[hid] keyboard enabled"
+                    } else {
+                        "[hid] keyboard disabled"
+                    },
+                );
                 refresh_cli(&ui);
             });
     }
     {
         let ui = ui.clone();
-        ui.behavior
-            .hid_mouse
-            .clone()
-            .connect_toggled(move |button| {
-                if ui.updating.get() {
-                    return;
-                }
-                ui.state.borrow_mut().set_hid_mouse(button.is_active());
-                sync_control_flags(&ui);
-                refresh_cli(&ui);
-            });
+        ui.capture.hid_mouse.clone().connect_toggled(move |button| {
+            if ui.updating.get() {
+                return;
+            }
+            ui.state.borrow_mut().set_hid_mouse(button.is_active());
+            sync_control_flags(&ui);
+            ui.log(
+                LogLevel::Info,
+                if button.is_active() {
+                    "[hid] mouse enabled"
+                } else {
+                    "[hid] mouse disabled"
+                },
+            );
+            refresh_cli(&ui);
+        });
     }
 
     {
@@ -1575,11 +1588,10 @@ fn wire_behavior(ui: &Rc<AppUi>) {
 fn sync_control_flags(ui: &Rc<AppUi>) {
     let state = ui.state.borrow();
     let was_updating = ui.updating.replace(true);
-    ui.behavior.hid_keyboard.set_active(state.hid_keyboard);
-    ui.behavior.hid_mouse.set_active(state.hid_mouse);
+    ui.capture.hid_keyboard.set_active(state.hid_keyboard);
+    ui.capture.hid_mouse.set_active(state.hid_mouse);
     ui.behavior
         .sync_behavior(Behavior::NoControl, state.no_control);
-    ui.behavior.sync_hid_hint(&state);
     ui.updating.set(was_updating);
 }
 
@@ -2246,7 +2258,6 @@ fn refresh_cli(ui: &Rc<AppUi>) {
     ui.capture
         .res_pill
         .set_sensitive(source != CaptureSource::Desktop);
-    ui.behavior.sync_hid_hint(&ui.state.borrow());
     schedule_save(ui);
 }
 

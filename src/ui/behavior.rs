@@ -71,9 +71,6 @@ pub struct BehaviorUi {
     pub audio_badge: gtk::Label,
     pub record_entry: gtk::Entry,
     pub record_browse: gtk::Button,
-    pub hid_keyboard: gtk::ToggleButton,
-    pub hid_mouse: gtk::ToggleButton,
-    pub hid_hint: gtk::Label,
 }
 
 impl BehaviorUi {
@@ -181,27 +178,7 @@ impl BehaviorUi {
         }
         grid.attach(&audio_button, 1, 1, 1, 1);
 
-        // HID keyboard / mouse live in this panel next to the other flags.
-        let (hid_keyboard, _, _) = widgets::icon_toggle("input-keyboard-symbolic", "HID Keyboard");
-        hid_keyboard.add_css_class("behavior-pill");
-        hid_keyboard.set_hexpand(true);
-        hid_keyboard.set_active(state.hid_keyboard);
-        hid_keyboard.set_tooltip_text(Some("Send keyboard input to the device using HID"));
-        grid.attach(&hid_keyboard, 0, 2, 1, 1);
-
-        let (hid_mouse, _, _) = widgets::icon_toggle("input-mouse-symbolic", "HID Mouse");
-        hid_mouse.add_css_class("behavior-pill");
-        hid_mouse.set_hexpand(true);
-        hid_mouse.set_active(state.hid_mouse);
-        hid_mouse.set_tooltip_text(Some("Send mouse input to the device using HID"));
         card.append(&grid);
-
-        let hid_hint = widgets::label_with_class(
-            "Keyboard and mouse controls disabled",
-            "mono-small dim-label",
-        );
-        hid_hint.set_xalign(0.0);
-        card.append(&hid_hint);
 
         let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
         spacer.set_vexpand(true);
@@ -234,21 +211,7 @@ impl BehaviorUi {
             audio_badge: badge,
             record_entry,
             record_browse,
-            hid_keyboard,
-            hid_mouse,
-            hid_hint,
         }
-    }
-
-    /// Reflect the active HID controls in the hint under the grid.
-    pub fn sync_hid_hint(&self, state: &AppState) {
-        let text = match (state.hid_keyboard, state.hid_mouse) {
-            (true, true) => "Keyboard and mouse controls enabled",
-            (true, false) => "Keyboard control enabled",
-            (false, true) => "Mouse control enabled",
-            (false, false) => "Keyboard and mouse controls disabled",
-        };
-        self.hid_hint.set_text(&text);
     }
 
     pub fn sync_behavior(&self, behavior: Behavior, active: bool) {
