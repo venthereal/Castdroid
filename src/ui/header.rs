@@ -52,6 +52,8 @@ pub struct HeaderUi {
     // Appearance / menu
     pub accent_button: gtk::MenuButton,
     pub accent_choices: Vec<(Accent, gtk::ToggleButton)>,
+    pub theme_button: gtk::Button,
+    pub theme_icon: gtk::Image,
     pub tools_button: gtk::MenuButton,
     pub gamepad_button: gtk::Button,
     pub about_button: gtk::Button,
@@ -159,6 +161,23 @@ impl HeaderUi {
         // --- Appearance and app menu -----------------------------------
         let (accent_button, accent_choices) = build_accent_menu(state.accent);
 
+        let theme_icon = widgets::image(
+            if state.dark_mode {
+                "weather-clear-night-symbolic"
+            } else {
+                "weather-clear-symbolic"
+            },
+            15,
+        );
+        let theme_button = gtk::Button::new();
+        theme_button.set_child(Some(&theme_icon));
+        theme_button.add_css_class("icon-button");
+        theme_button.set_tooltip_text(Some(if state.dark_mode {
+            "Switch to light theme"
+        } else {
+            "Switch to dark theme"
+        }));
+
         let tools_button = gtk::MenuButton::new();
         tools_button.set_child(Some(&widgets::image("input-keyboard-symbolic", 14)));
         tools_button.set_always_show_arrow(false);
@@ -207,6 +226,7 @@ impl HeaderUi {
         let right = widgets::hbox(2);
         right.set_valign(gtk::Align::Center);
         right.append(&accent_button);
+        right.append(&theme_button);
         right.append(&gamepad_button);
         right.append(&tools_button);
         right.append(&menu_button);
@@ -247,6 +267,8 @@ impl HeaderUi {
             wifi_close: wireless.9,
             accent_button,
             accent_choices,
+            theme_button,
+            theme_icon,
             tools_button,
             gamepad_button,
             about_button,

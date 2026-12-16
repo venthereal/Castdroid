@@ -259,6 +259,7 @@ pub struct AppState {
 
     // Appearance
     pub accent: Accent,
+    pub dark_mode: bool,
 
     // Last selected device (not shown in the prototype but persisted for UX)
     pub selected_device: Option<String>,
@@ -307,6 +308,7 @@ impl Default for AppState {
             record_path: "~/videos/droidcast/castdroid.mp4".to_owned(),
             record_auto_name: true,
             accent: Accent::Blue,
+            dark_mode: true,
             selected_device: None,
         }
     }

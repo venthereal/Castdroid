@@ -425,7 +425,7 @@ impl AppUi {
 
         install_accent_provider(&ui);
         apply_accent(&ui);
-        apply_theme();
+        apply_theme(&ui);
         connect(&ui, application);
         start_event_loop(&ui, rx);
         install_drag_and_drop(&ui, &drop_overlay);
@@ -522,9 +522,13 @@ fn apply_accent(ui: &AppUi) {
     ui.accent_provider.load_from_string(&css);
 }
 
-/// Follow the GNOME/Debian system colour scheme (no manual dark/light toggle).
-fn apply_theme() {
-    adw::StyleManager::default().set_color_scheme(adw::ColorScheme::Default);
+fn apply_theme(ui: &AppUi) {
+    let scheme = if ui.state.borrow().dark_mode {
+        adw::ColorScheme::ForceDark
+    } else {
+        adw::ColorScheme::ForceLight
+    };
+    adw::StyleManager::default().set_color_scheme(scheme);
 }
 
 fn save_now(ui: &AppUi) {
@@ -612,6 +616,30 @@ fn connect(ui: &Rc<AppUi>, application: &adw::Application) {
 }
 
 fn wire_header(ui: &Rc<AppUi>) {
+    {
+        let ui = ui.clone();
+        let theme_button = ui.header.theme_button.clone();
+        theme_button.connect_clicked(move |_| {
+            let dark_mode = {
+                let mut state = ui.state.borrow_mut();
+                state.dark_mode = !state.dark_mode;
+                state.dark_mode
+            };
+            ui.header.theme_icon.set_icon_name(Some(if dark_mode {
+                "weather-clear-night-symbolic"
+            } else {
+                "weather-clear-symbolic"
+            }));
+            ui.header.theme_button.set_tooltip_text(Some(if dark_mode {
+                "Switch to light theme"
+            } else {
+                "Switch to dark theme"
+            }));
+            apply_theme(&ui);
+            schedule_save(&ui);
+        });
+    }
+
     {
         let ui = ui.clone();
         ui.header
@@ -1697,7 +1725,7 @@ fn show_gamepad_config(ui: &Rc<AppUi>) {
     mapping.add_css_class("gamepad-mapping-button");
     mapping.set_sensitive(false);
     let mapping_content = widgets::hbox(5);
-    mapping_content.append(&widgets::label("Mapping"));
+    mapping_content.append(&widgets::label("Keymapper"));
     mapping_content.append(&widgets::label_with_class("SOON", "gamepad-soon-badge"));
     mapping.set_child(Some(&mapping_content));
     let apply = gtk::Button::with_label("Apply");
